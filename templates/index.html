@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Expense Tracker</title>
+    </head>
+    <body>
+        <h1>Expense Tracker</h1>
+        <form method="POST">
+            <input type="text" name="title" placeholder="Enter Title" required>
+            <input type="text" name="category" placeholder="Category" required>
+            <input type="number" name="amount" placeholder = "Amount" required>
+            <input type="date" name="date" placeholder="Date" required>
+            <button type="submit">Add expense</button></form>
+            <h2>Expenses</h2>
+
+            <ul>
+
+                {% for expe in expense %}
+
+                    <li>{{ expe[1] }}
+                -
+                {{ expe[2] }}
+                -
+                ₹{{ expe[3] }}
+                -
+                {{ expe[4] }}
+                <a href="/delete/{{ expe[0] }}">
+                        Delete
+                    </a>
+                <a href="/edit/{{ expe[0] }}">
+                        Edit
+                    </a>
+                        
+                    </li>
+
+                {% endfor %}
+
+                
+
+            </ul>
+
+        <h2>Total: Rs{{total}}</h2>
+    </body>
+</html>
